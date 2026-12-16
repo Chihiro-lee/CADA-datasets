@@ -1,0 +1,4 @@
+eval $(opam env)
+frama-c -wp -wp-rte -machdep x86_16 check_CADA_api.c -wp-timeout 50 -wp-prover alt-ergo,cvc4 -wp-par 4
+frama-c -wp -wp-rte -machdep x86_16 check_CADA_api.c -wp-timeout 50 -wp-prover cvc4 -wp-par 4
+frama-c -wp -wp-rte -machdep x86_16 check_CADA_api.c -wp-fct check_write_addr_range_model,write_mov_checked_fun

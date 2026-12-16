@@ -1,0 +1,103 @@
+{
+  "schema": "cada-verifier-db-v1",
+  "app": "DF_attack_global",
+  "r5_ranges": {
+    "0x4462": {
+      "addressing": "#0x5a80, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 23168,
+          "max": 23168,
+          "source": "register"
+        }
+      ]
+    },
+    "0x448e": {
+      "addressing": "@R10, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "user_input"
+        }
+      ]
+    },
+    "0x44ac": {
+      "addressing": "R12, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "user_input"
+        }
+      ]
+    },
+    "0x44be": {
+      "addressing": "@R10+, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "user_input"
+        }
+      ]
+    }
+  },
+  "write_counts": {
+    "0x44ec": [
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "write_addr_ranges": {
+    "site_ranges": {
+      "0x4470": {
+        "site_ret_pc": 17520,
+        "call_pc": 17516,
+        "kind": "movx",
+        "ranges": [
+          [
+            348,
+            348
+          ]
+        ]
+      },
+      "0x44b4": {
+        "site_ret_pc": 17588,
+        "call_pc": 17584,
+        "kind": "movb",
+        "ranges": [
+          [
+            11273,
+            11277
+          ]
+        ]
+      }
+    },
+    "global_ranges": [
+      [
+        348,
+        348
+      ],
+      [
+        11273,
+        11277
+      ],
+      [
+        17394,
+        17394
+      ],
+      [
+        17396,
+        17396
+      ]
+    ]
+  },
+  "calibration_history": []
+}

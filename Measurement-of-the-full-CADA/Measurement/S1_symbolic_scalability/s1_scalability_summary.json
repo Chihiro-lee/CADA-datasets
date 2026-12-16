@@ -1,0 +1,189 @@
+{
+  "batch_source": "Six non-GPS coverage records and the separate 45-byte GPS run",
+  "gps_measurement": "45-byte inputs for both tools, with separate coverage and timing builds",
+  "budget_seconds_per_measurement": 7200,
+  "applications": [
+    {
+      "application": "syringePump_oat",
+      "source_nonempty_loc": 143,
+      "llvm_icount": 398,
+      "angr_app_instructions": 636,
+      "klee": {
+        "completed_paths": 15,
+        "unfinished_states": 0,
+        "frontier_exhausted": true,
+        "path_pct_exact": 100.0,
+        "code_pct": 93.22,
+        "elapsed_sec": 12.18,
+        "inhibited_forks": 0,
+        "max_mem_mib": 18.31,
+        "max_active_states": 6,
+        "solver_queries": 10
+      },
+      "angr": {
+        "completed_paths": 14,
+        "unfinished_states": 2,
+        "frontier_exhausted": false,
+        "path_pct_exact": 87.5,
+        "code_pct": 95.13,
+        "elapsed_sec": 7223.25
+      }
+    },
+    {
+      "application": "syringe_pump_acfa",
+      "source_nonempty_loc": 118,
+      "llvm_icount": 325,
+      "angr_app_instructions": 536,
+      "klee": {
+        "completed_paths": 15,
+        "unfinished_states": 0,
+        "frontier_exhausted": true,
+        "path_pct_exact": 100.0,
+        "code_pct": 97.23,
+        "elapsed_sec": 0.53,
+        "inhibited_forks": 0,
+        "max_mem_mib": 18.13,
+        "max_active_states": 0,
+        "solver_queries": 10
+      },
+      "angr": {
+        "completed_paths": 15,
+        "unfinished_states": 1,
+        "frontier_exhausted": false,
+        "path_pct_exact": 93.75,
+        "code_pct": 97.57,
+        "elapsed_sec": 7205.79
+      }
+    },
+    {
+      "application": "ultrasonic_sensor_acfa",
+      "source_nonempty_loc": 52,
+      "llvm_icount": 115,
+      "angr_app_instructions": 187,
+      "klee": {
+        "completed_paths": 1,
+        "unfinished_states": 0,
+        "frontier_exhausted": true,
+        "path_pct_exact": 100.0,
+        "code_pct": 100.0,
+        "elapsed_sec": 5.65,
+        "inhibited_forks": 0,
+        "max_mem_mib": 19.18,
+        "max_active_states": 1,
+        "solver_queries": 1000
+      },
+      "angr": {
+        "completed_paths": 1,
+        "unfinished_states": 0,
+        "frontier_exhausted": true,
+        "path_pct_exact": 100.0,
+        "code_pct": 100.0,
+        "elapsed_sec": 402.57
+      }
+    },
+    {
+      "application": "temperature_sensor_acfa",
+      "source_nonempty_loc": 73,
+      "llvm_icount": 206,
+      "angr_app_instructions": 346,
+      "klee": {
+        "completed_paths": 216,
+        "unfinished_states": 0,
+        "frontier_exhausted": true,
+        "path_pct_exact": 100.0,
+        "code_pct": 92.23,
+        "elapsed_sec": 28.83,
+        "inhibited_forks": 0,
+        "max_mem_mib": 33.98,
+        "max_active_states": 36,
+        "solver_queries": 1278
+      },
+      "angr": {
+        "completed_paths": 17,
+        "unfinished_states": 7,
+        "frontier_exhausted": false,
+        "path_pct_exact": 70.8333,
+        "code_pct": 91.91,
+        "elapsed_sec": 7201.09
+      }
+    },
+    {
+      "application": "geiger_spec",
+      "source_nonempty_loc": 70,
+      "llvm_icount": 162,
+      "angr_app_instructions": 675,
+      "klee": {
+        "completed_paths": 3188280,
+        "unfinished_states": 0,
+        "frontier_exhausted": true,
+        "path_pct_exact": 100.0,
+        "code_pct": 100.0,
+        "elapsed_sec": 193.3,
+        "inhibited_forks": 0,
+        "max_mem_mib": 17.74,
+        "max_active_states": 23,
+        "solver_queries": 41
+      },
+      "angr": {
+        "completed_paths": 29982,
+        "unfinished_states": 18,
+        "frontier_exhausted": false,
+        "path_pct_exact": 99.94,
+        "code_pct": 100.0,
+        "elapsed_sec": 7200.85
+      }
+    },
+    {
+      "application": "mouse_spec",
+      "source_nonempty_loc": 170,
+      "llvm_icount": 368,
+      "angr_app_instructions": 770,
+      "klee": {
+        "completed_paths": 7030464,
+        "unfinished_states": 207,
+        "frontier_exhausted": false,
+        "path_pct_exact": 99.9971,
+        "code_pct": 84.24,
+        "elapsed_sec": 7201.12,
+        "inhibited_forks": 0,
+        "max_mem_mib": 23.84,
+        "max_active_states": 218,
+        "solver_queries": 451
+      },
+      "angr": {
+        "completed_paths": 20514,
+        "unfinished_states": 959,
+        "frontier_exhausted": false,
+        "path_pct_exact": 95.5339,
+        "code_pct": 78.83,
+        "elapsed_sec": 7207.65
+      }
+    },
+    {
+      "application": "gps_spec",
+      "source_nonempty_loc": 360,
+      "llvm_icount": 979,
+      "angr_app_instructions": 3109,
+      "klee": {
+        "completed_paths": 1105059,
+        "unfinished_states": 135,
+        "frontier_exhausted": false,
+        "path_pct_exact": 99.9878,
+        "code_pct": 90.7,
+        "elapsed_sec": 7200.47,
+        "inhibited_forks": 0,
+        "max_mem_mib": 1256.61,
+        "max_active_states": 145,
+        "solver_queries": 135007
+      },
+      "angr": {
+        "completed_paths": 4713,
+        "unfinished_states": 534,
+        "frontier_exhausted": false,
+        "path_pct_exact": 89.8228,
+        "code_pct": 86.94,
+        "elapsed_sec": 7326.43
+      }
+    }
+  ]
+}

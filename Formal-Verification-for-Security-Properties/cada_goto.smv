@@ -1,0 +1,151 @@
+MODULE main
+VAR
+  exec_state : {boot, validation, waiting, prover, cf_gate, wr_gate, rd_gate, dma_gate, first_hook, log_hook, restore, terminated};
+  request : {step, launch, transfer, store, fetch_data, copy_data, direct_dma, direct_entry, attest, finish};
+  image_instrumented : boolean;
+  layout_valid : boolean;
+  prover_instrumented : boolean;
+  i : word[20];
+  word_access : boolean;
+  branch_target : boolean;
+  branch_markers : boolean;
+  linked_library_target : boolean;
+  site_present : boolean;
+  site_hit : boolean;
+  global_hit : boolean;
+  dma_source : {app_ram, app_code, app_ro, other_source};
+  dma_destination_ram : boolean;
+  dma_buffers_valid : boolean;
+  dma_busy : boolean;
+  last_log_word : boolean;
+  DMA_APw : boolean;
+  interrupts_masked : boolean;
+  measure_now : boolean;
+  recorded : {no_sample, cf_sample, write_sample, read_sample};
+  mem_write_count : word[16];
+  event_count : word[16];
+  write_range_violation : boolean;
+  first_sent : boolean;
+  sent_through_hook : boolean;
+  evidence_sent : boolean;
+
+DEFINE
+  in_app_code := 0h20_04400 <= i & i < 0h20_0c400;
+  in_app_ro := 0h20_14400 <= i & i < 0h20_1c400;
+  in_tcm_data := (0h20_02400 <= i & i < 0h20_02c00) |
+                 (0h20_10000 <= i & i < 0h20_14400) |
+                 (0h20_1c400 <= i & i < 0h20_24400);
+  in_tcm_code := (0h20_0c400 <= i & i < 0h20_10000) |
+                 (0h20_10600 <= i & i < 0h20_14400);
+  even := i[0:0] = 0ub1_0;
+  in_peripheral := i < 0h20_00140 | (0h20_00148 <= i & i < 0h20_00500) |
+                   (0h20_00550 <= i & i < 0h20_01000);
+  in_ram := 0h20_02c00 <= i & i < 0h20_04400;
+  APr := (in_ram | in_app_code | in_app_ro | in_peripheral) & (!word_access | even);
+  within_bounds := i < 0h20_04400 & !(0h20_01000 <= i & i < 0h20_02c00) &
+                   !(0h20_00500 <= i & i < 0h20_00550) &
+                   !(0h20_00140 <= i & i < 0h20_00148) & (!word_access | even);
+  in_sym_write_range := (site_present & site_hit) | (!site_present & global_hit);
+  APw := within_bounds & (case site_present : site_hit; TRUE : global_hit; esac);
+  APx := even & (case
+    branch_target : in_app_code & i < 0h20_0c3fe & branch_markers;
+    TRUE : in_app_code | (0h20_0c400 <= i & i < 0h20_0f800 & linked_library_target);
+  esac);
+  dma_allowed := dma_source != other_source & dma_destination_ram & dma_buffers_valid & !dma_busy;
+
+  prover_executing := exec_state = prover;
+  trampoline_call := prover_executing & request in {transfer, store, fetch_data, copy_data};
+  send_request := prover_executing & request = attest;
+  in_trampoline := exec_state in {cf_gate, wr_gate, rd_gate, dma_gate};
+  in_hook_function := exec_state in {first_hook, log_hook};
+  in_prover_interval := prover_executing | in_trampoline | in_hook_function | exec_state = restore;
+  launch_ok := exec_state = waiting & request = launch;
+  ctrl_event := exec_state = cf_gate & APx;
+  prover_data_write := exec_state = wr_gate & APw;
+  prover_data_read := exec_state = rd_gate & APr;
+  prover_illegal_write := exec_state = wr_gate & (!within_bounds | !in_sym_write_range);
+  ctrl_flow_measured := recorded = cf_sample;
+  mem_write_measured := recorded = write_sample;
+  mem_read_measured := recorded = read_sample;
+  log_full := prover_data_read & last_log_word;
+  rejected := (exec_state = validation & (!image_instrumented | !layout_valid)) |
+              (prover_executing & request in {direct_entry, direct_dma}) |
+              (exec_state = cf_gate & !APx) | (exec_state = wr_gate & !APw) |
+              (exec_state = rd_gate & !APr);
+
+ASSIGN
+  init(exec_state) := boot;
+  next(exec_state) := case
+    exec_state = boot : validation;
+    rejected | log_full : terminated;
+    exec_state = validation : waiting;
+    launch_ok : prover;
+    prover_executing & request = finish : waiting;
+    prover_executing & request = transfer : cf_gate;
+    prover_executing & request = store : wr_gate;
+    prover_executing & request = fetch_data : rd_gate;
+    prover_executing & request = copy_data : dma_gate;
+    send_request : first_hook;
+    exec_state = first_hook : log_hook;
+    in_trampoline | exec_state = log_hook : restore;
+    exec_state = restore : prover;
+    TRUE : exec_state;
+  esac;
+
+  init(prover_instrumented) := FALSE;
+  next(prover_instrumented) := case
+    exec_state = validation : image_instrumented;
+    TRUE : prover_instrumented;
+  esac;
+  init(interrupts_masked) := FALSE;
+  next(interrupts_masked) := trampoline_call | send_request | in_trampoline | in_hook_function;
+  init(measure_now) := FALSE;
+  next(measure_now) := case
+    launch_ok : TRUE;
+    rejected | log_full | (prover_executing & request = finish) : FALSE;
+    TRUE : measure_now;
+  esac;
+  init(DMA_APw) := FALSE;
+  next(DMA_APw) := exec_state = dma_gate & dma_allowed;
+  init(write_range_violation) := FALSE;
+  next(write_range_violation) := exec_state = wr_gate & !APw;
+
+  init(recorded) := no_sample;
+  next(recorded) := case
+    !measure_now : no_sample;
+    exec_state = cf_gate & APx : cf_sample;
+    exec_state = wr_gate & APw : write_sample;
+    exec_state = rd_gate & APr : read_sample;
+    TRUE : no_sample;
+  esac;
+  init(mem_write_count) := 0ud16_0;
+  next(mem_write_count) := case
+    launch_ok : 0ud16_0;
+    measure_now & exec_state = wr_gate & APw : mem_write_count + 0ud16_1;
+    TRUE : mem_write_count;
+  esac;
+  init(event_count) := 0ud16_0;
+  next(event_count) := case
+    launch_ok : 0ud16_0;
+    measure_now & exec_state = cf_gate & APx : mem_write_count;
+    TRUE : event_count;
+  esac;
+
+  init(first_sent) := FALSE;
+  next(first_sent) := exec_state = first_hook;
+  init(sent_through_hook) := FALSE;
+  next(sent_through_hook) := first_sent & exec_state = log_hook;
+  init(evidence_sent) := FALSE;
+  next(evidence_sent) := exec_state = log_hook & interrupts_masked;
+
+LTLSPEC G(in_trampoline -> (interrupts_masked & X (exec_state = restore | exec_state = terminated)));
+LTLSPEC G((trampoline_call -> X (in_trampoline & interrupts_masked)) & ((prover_executing & request = direct_entry | exec_state = cf_gate & !APx) -> X (exec_state = terminated & !ctrl_flow_measured)));
+LTLSPEC G(trampoline_call -> prover_instrumented);
+LTLSPEC G(prover_executing -> prover_instrumented);
+LTLSPEC G(evidence_sent -> sent_through_hook);
+LTLSPEC G(in_prover_interval -> measure_now);
+LTLSPEC G(ctrl_event -> X ctrl_flow_measured);
+LTLSPEC G((X ctrl_flow_measured -> ctrl_event) & (X mem_write_measured -> prover_data_write) & (X mem_read_measured -> prover_data_read) & (ctrl_event -> X (event_count = mem_write_count)));
+LTLSPEC G(prover_illegal_write -> X (exec_state = terminated & write_range_violation));
+LTLSPEC G(prover_data_write -> in_sym_write_range);
+LTLSPEC G((in_hook_function -> interrupts_masked) & (send_request -> X (exec_state = first_hook & X (exec_state = log_hook & X evidence_sent))));

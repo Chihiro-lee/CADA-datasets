@@ -1,0 +1,88 @@
+{
+  "site_range_count": 9,
+  "global_range_count": 13,
+  "benign_vs_attack_write_counts_identical": true,
+  "benign": {
+    "attack_redirect": 0,
+    "completed_paths": 1,
+    "write_counts_at_transfers": {
+      "0x446c": [
+        15,
+        29,
+        43,
+        57
+      ],
+      "0x4568": [
+        60
+      ]
+    },
+    "observed_site_writes": {
+      "0x4440": [
+        "0x43e4"
+      ],
+      "0x4460": [
+        "0x2c00",
+        "0x2c02",
+        "0x2c04",
+        "0x2c06"
+      ],
+      "0x44a6": [
+        "0x2c08"
+      ],
+      "0x44b8": [
+        "0x43f6"
+      ],
+      "0x454e": [
+        "0x43f6"
+      ]
+    },
+    "checked_writes": 8,
+    "write_range_violations": [],
+    "detected_by_write_count_only": false,
+    "detected_by_write_range": false
+  },
+  "attack": {
+    "attack_redirect": 1,
+    "completed_paths": 1,
+    "write_counts_at_transfers": {
+      "0x446c": [
+        15,
+        29,
+        43,
+        57
+      ],
+      "0x4568": [
+        60
+      ]
+    },
+    "observed_site_writes": {
+      "0x4440": [
+        "0x43e4"
+      ],
+      "0x4460": [
+        "0x2c00",
+        "0x2c02",
+        "0x2c04",
+        "0x2c08"
+      ],
+      "0x44a6": [
+        "0x2c08"
+      ],
+      "0x44b8": [
+        "0x43f6"
+      ],
+      "0x454e": [
+        "0x43f6"
+      ]
+    },
+    "checked_writes": 8,
+    "write_range_violations": [
+      {
+        "site_ret_pc": "0x4460",
+        "target_addr": "0x2c08"
+      }
+    ],
+    "detected_by_write_count_only": false,
+    "detected_by_write_range": true
+  }
+}

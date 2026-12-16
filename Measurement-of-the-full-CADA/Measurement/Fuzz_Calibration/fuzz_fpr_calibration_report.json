@@ -1,0 +1,471 @@
+{
+  "geiger_heldout_write_counts": {
+    "20": 172,
+    "22": 528
+  },
+  "df_symbolic": {
+    "DF_attack_global": {
+      "budget_seconds_each": 60,
+      "completed_paths": {
+        "read": 5,
+        "write": 5
+      },
+      "unfinished_paths": {
+        "read": 0,
+        "write": 0
+      },
+      "initial_write_count_intervals": [
+        [
+          2,
+          6
+        ]
+      ],
+      "heldout_write_counts": {
+        "2": 140,
+        "3": 140,
+        "4": 140,
+        "5": 140,
+        "6": 140
+      },
+      "heldout_read_sites": 2,
+      "matching_read_extrema": 2,
+      "heldout_write_sites": 2,
+      "matching_write_address_sets": 2
+    },
+    "DF_attack_local": {
+      "budget_seconds_each": 60,
+      "completed_paths": {
+        "read": 5,
+        "write": 5
+      },
+      "unfinished_paths": {
+        "read": 0,
+        "write": 0
+      },
+      "initial_write_count_intervals": [
+        [
+          12,
+          16
+        ]
+      ],
+      "heldout_write_counts": {
+        "12": 140,
+        "13": 140,
+        "14": 140,
+        "15": 140,
+        "16": 140
+      },
+      "heldout_read_sites": 11,
+      "matching_read_extrema": 11,
+      "heldout_write_sites": 12,
+      "matching_write_address_sets": 12
+    }
+  },
+  "seed": 20261210,
+  "samples_per_app": 1000,
+  "calibration_samples": 300,
+  "evaluation_samples": 700,
+  "included_board_records": 3048,
+  "incomplete_observations_retried": 19,
+  "additional_reference_executions": 48,
+  "evidence_scope": "Benign MSP430F5529 traces, Full CADA with the device write-range check off. The host scores logged reads, per-transfer write counts and write destinations. Geiger uses two profiles and each DF program uses three on the same program-specific records. A separate 50 positive board traces per DF program were scored offline against each initial and frozen profile. They did not enter calibration. Geiger has no positive set.",
+  "additional_positive_board_records": 100,
+  "positive_profile_pairs": 300,
+  "profiles_sha256": "4048790de277c0683c61bfa7633aa9782f7f88db67accdb97e50b0c5377a4da7",
+  "input_design": "Geiger uses 14 signals. The DF programs share inputs and use the prefix before the first CR. DF calibration and evaluation have 60 and 140 distinct prefixes per length from 1 through 5. The four initial empty-prefix records count as one effective input. After acquisition, symbolic execution of the measured DF images used 1 to 5 non-CR bytes, CR and zero padding to 11 bytes. No board traces entered this analysis.",
+  "partitions": {
+    "geiger_spec": {
+      "additional_reference_records": 0,
+      "distinct_additional_reference_inputs": 0,
+      "distinct_calibration_inputs": 300,
+      "distinct_heldout_inputs": 700,
+      "shared_calibration_heldout_inputs": 0,
+      "shared_additional_reference_calibration_inputs": 0,
+      "shared_additional_reference_heldout_inputs": 0
+    },
+    "DF_attack_global": {
+      "additional_reference_records": 24,
+      "distinct_additional_reference_inputs": 21,
+      "distinct_calibration_inputs": 300,
+      "distinct_heldout_inputs": 700,
+      "shared_calibration_heldout_inputs": 0,
+      "shared_additional_reference_calibration_inputs": 0,
+      "shared_additional_reference_heldout_inputs": 0
+    },
+    "DF_attack_local": {
+      "additional_reference_records": 24,
+      "distinct_additional_reference_inputs": 21,
+      "distinct_calibration_inputs": 300,
+      "distinct_heldout_inputs": 700,
+      "shared_calibration_heldout_inputs": 0,
+      "shared_additional_reference_calibration_inputs": 0,
+      "shared_additional_reference_heldout_inputs": 0
+    }
+  },
+  "benchmarks": {
+    "geiger_spec": {
+      "bounded_60s": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 700,
+          "fpr": 1.0,
+          "fpr_wilson_95": [
+            0.9945,
+            1.0
+          ],
+          "violation_breakdown": {
+            "df_unknown_pc": 2650,
+            "toctou_count_out_of_range": 528
+          },
+          "records_by_violation_kind": {
+            "df_unknown_pc": 700,
+            "toctou_count_out_of_range": 528
+          }
+        },
+        "calibration_rejections_on_arrival": 5,
+        "calibration_adjustments": 11,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        }
+      },
+      "first_2": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 700,
+          "fpr": 1.0,
+          "fpr_wilson_95": [
+            0.9945,
+            1.0
+          ],
+          "violation_breakdown": {
+            "df_out_of_range": 4505,
+            "df_unknown_pc": 3815
+          },
+          "records_by_violation_kind": {
+            "df_out_of_range": 700,
+            "df_unknown_pc": 700
+          }
+        },
+        "calibration_rejections_on_arrival": 6,
+        "calibration_adjustments": 37,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        }
+      }
+    },
+    "DF_attack_global": {
+      "bounded_60s": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "calibration_rejections_on_arrival": 0,
+        "calibration_adjustments": 0,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "pre_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        },
+        "post_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        }
+      },
+      "boundary_24": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "calibration_rejections_on_arrival": 0,
+        "calibration_adjustments": 0,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "pre_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        },
+        "post_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        }
+      },
+      "boundary_4": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 700,
+          "fpr": 1.0,
+          "fpr_wilson_95": [
+            0.9945,
+            1.0
+          ],
+          "violation_breakdown": {
+            "df_out_of_range": 700,
+            "df_unknown_pc": 2100,
+            "toctou_count_out_of_range": 700,
+            "toctou_write_addr_global_violation": 2100
+          },
+          "records_by_violation_kind": {
+            "df_out_of_range": 700,
+            "df_unknown_pc": 700,
+            "toctou_count_out_of_range": 700,
+            "toctou_write_addr_global_violation": 700
+          }
+        },
+        "calibration_rejections_on_arrival": 15,
+        "calibration_adjustments": 24,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "pre_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        },
+        "post_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        }
+      }
+    },
+    "DF_attack_local": {
+      "bounded_60s": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "calibration_rejections_on_arrival": 0,
+        "calibration_adjustments": 0,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "pre_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        },
+        "post_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        }
+      },
+      "boundary_24": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "calibration_rejections_on_arrival": 0,
+        "calibration_adjustments": 0,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "pre_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        },
+        "post_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        }
+      },
+      "boundary_4": {
+        "pre_calibration": {
+          "valid_samples": 700,
+          "false_positives": 700,
+          "fpr": 1.0,
+          "fpr_wilson_95": [
+            0.9945,
+            1.0
+          ],
+          "violation_breakdown": {
+            "df_out_of_range": 700,
+            "df_unknown_pc": 4200,
+            "toctou_count_out_of_range": 700
+          },
+          "records_by_violation_kind": {
+            "df_out_of_range": 700,
+            "df_unknown_pc": 700,
+            "toctou_count_out_of_range": 700
+          }
+        },
+        "calibration_rejections_on_arrival": 15,
+        "calibration_adjustments": 28,
+        "post_calibration": {
+          "valid_samples": 700,
+          "false_positives": 0,
+          "fpr": 0.0,
+          "fpr_wilson_95": [
+            0.0,
+            0.0055
+          ],
+          "violation_breakdown": {},
+          "records_by_violation_kind": {}
+        },
+        "pre_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        },
+        "post_calibration_attack_tpr": {
+          "malicious_samples": 50,
+          "detected_tp": 50,
+          "fn": 0,
+          "tpr": 1.0,
+          "tpr_wilson_95": [
+            0.9287,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

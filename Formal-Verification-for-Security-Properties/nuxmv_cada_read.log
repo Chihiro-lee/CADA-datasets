@@ -1,0 +1,196 @@
+*** This is nuXmv 2.1.0 (compiled on Fri Nov 29 13:41:31 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+Trace Description: MSAT Simulation 
+Trace Type: Simulation 
+  -> State: 1.1 <-
+    exec_state = boot
+    request = step
+    image_instrumented = FALSE
+    layout_valid = FALSE
+    prover_instrumented = FALSE
+    i = 0ud20_0
+    word_access = FALSE
+    branch_target = FALSE
+    branch_markers = FALSE
+    linked_library_target = FALSE
+    site_present = FALSE
+    site_hit = FALSE
+    global_hit = FALSE
+    dma_source = app_ram
+    dma_destination_ram = FALSE
+    dma_buffers_valid = FALSE
+    dma_busy = FALSE
+    last_log_word = FALSE
+    DMA_APw = FALSE
+    interrupts_masked = FALSE
+    measure_now = FALSE
+    recorded = no_sample
+    mem_write_count = 0ud16_0
+    event_count = 0ud16_0
+    write_range_violation = FALSE
+    first_sent = FALSE
+    sent_through_hook = FALSE
+    evidence_sent = FALSE
+    rejected = FALSE
+    log_full = FALSE
+    mem_read_measured = FALSE
+    mem_write_measured = FALSE
+    ctrl_flow_measured = FALSE
+    prover_illegal_write = FALSE
+    prover_data_read = FALSE
+    prover_data_write = FALSE
+    ctrl_event = FALSE
+    launch_ok = FALSE
+    in_prover_interval = FALSE
+    in_hook_function = FALSE
+    in_trampoline = FALSE
+    send_request = FALSE
+    trampoline_call = FALSE
+    prover_executing = FALSE
+    dma_allowed = FALSE
+    APx = FALSE
+    APw = FALSE
+    in_sym_write_range = FALSE
+    within_bounds = TRUE
+    APr = TRUE
+    in_ram = FALSE
+    in_peripheral = TRUE
+    even = TRUE
+    in_tcm_code = FALSE
+    in_tcm_data = FALSE
+    in_app_ro = FALSE
+    in_app_code = FALSE
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- no proof or counterexample found with bound 8
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- no proof or counterexample found with bound 8
+-- no proof or counterexample found with bound 0
+-- no proof or counterexample found with bound 1
+-- no proof or counterexample found with bound 2
+-- no proof or counterexample found with bound 3
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- no proof or counterexample found with bound 6
+-- no proof or counterexample found with bound 7
+-- LTL specification  G ((exec_state = wr_gate & in_tcm_code) -> !APw)  is true
+-- LTL specification  G (prover_data_write -> in_sym_write_range)  is true
+-- LTL specification  G (prover_illegal_write ->  X (exec_state = terminated & write_range_violation))  is true
+-- LTL specification  G ((exec_state = rd_gate & in_tcm_data) -> (!APr &  X (exec_state = terminated & !mem_read_measured)))  is true
+-- LTL specification  G ((exec_state = wr_gate & in_tcm_data) -> (!APw &  X (exec_state = terminated & !mem_write_measured)))  is true
+-- LTL specification  G (prover_data_write ->  X mem_write_measured)  is true
+-- LTL specification  G (prover_data_read ->  X mem_read_measured)  is true
+-- LTL specification  G (evidence_sent -> sent_through_hook)  is true
+-- LTL specification  G (((prover_executing & request = direct_dma) ->  X (exec_state = terminated & !DMA_APw)) & ( X DMA_APw <-> ((((exec_state = dma_gate & dma_source in (app_ram union app_code) union app_ro) & dma_destination_ram) & dma_buffers_valid) & !dma_busy)))  is true
+-- specification AG (EX TRUE)  is true
+-- specification EF ((prover_executing & prover_instrumented) & measure_now)  is true
+-- specification EF (((exec_state = validation & !image_instrumented) & layout_valid) & EX exec_state = terminated)  is true
+-- specification EF (((exec_state = validation & image_instrumented) & !layout_valid) & EX exec_state = terminated)  is true
+-- specification EF ((prover_executing & request = finish) & EX (exec_state = waiting & EX prover_executing))  is true
+-- specification EF (exec_state = rd_gate & in_tcm_data)  is true
+-- specification EF (exec_state = wr_gate & in_tcm_data)  is true
+-- specification EF (exec_state = wr_gate & in_tcm_code)  is true
+-- specification EF (prover_executing & request = direct_dma)  is true
+-- specification EF ((exec_state = dma_gate & dma_source = app_ro) & EX DMA_APw)  is true
+-- specification EF ((exec_state = dma_gate & dma_source = app_code) & EX DMA_APw)  is true
+-- specification EF ((exec_state = dma_gate & dma_source = app_ram) & EX DMA_APw)  is true
+-- specification EF ((exec_state = dma_gate & dma_source = other_source) & EX (!DMA_APw & exec_state = restore))  is true
+-- specification EF ((exec_state = dma_gate & !dma_destination_ram) & EX !DMA_APw)  is true
+-- specification EF ((exec_state = dma_gate & !dma_buffers_valid) & EX !DMA_APw)  is true
+-- specification EF ((exec_state = dma_gate & dma_busy) & EX !DMA_APw)  is true
+-- specification EF (trampoline_call & EX (in_trampoline & interrupts_masked))  is true
+-- specification EF ((in_trampoline & request = attest) & EX exec_state = restore)  is true
+-- specification EF (prover_executing & request = direct_entry)  is true
+-- specification EF (exec_state = cf_gate & !APx)  is true
+-- specification EF ((ctrl_event & branch_target) & EX ctrl_flow_measured)  is true
+-- specification EF (((ctrl_event & !branch_target) & in_app_code) & EX ctrl_flow_measured)  is true
+-- specification EF (((ctrl_event & linked_library_target) & in_tcm_code) & EX ctrl_flow_measured)  is true
+-- specification EF ((((prover_data_write & site_present) & site_hit) & !global_hit) & EX mem_write_measured)  is true
+-- specification EF (((prover_data_write & !site_present) & global_hit) & EX mem_write_measured)  is true
+-- specification EF ((((prover_illegal_write & within_bounds) & site_present) & !site_hit) & global_hit)  is true
+-- specification EF (((prover_illegal_write & within_bounds) & !site_present) & !global_hit)  is true
+-- specification EF (((prover_illegal_write & word_access) & in_ram) & !even)  is true
+-- specification EF ((prover_data_read & !last_log_word) & EX (mem_read_measured & exec_state = restore))  is true
+-- specification EF ((prover_data_read & last_log_word) & EX (mem_read_measured & exec_state = terminated))  is true
+-- specification EF (write_range_violation & exec_state = terminated)  is true
+-- specification EF (send_request & EX (exec_state = first_hook & EX (exec_state = log_hook & EX (evidence_sent & sent_through_hook))))  is true
+-- specification EF (evidence_sent & EX ((prover_executing & request = attest) & EX exec_state = first_hook))  is true
+-- specification EF (ctrl_event & mem_write_count = 0ud16_1)  is true

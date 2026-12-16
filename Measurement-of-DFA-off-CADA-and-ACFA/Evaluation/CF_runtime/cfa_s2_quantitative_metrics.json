@@ -1,0 +1,207 @@
+{
+  "ACFA_demo_attack": {
+    "tp": 199,
+    "fn": 1,
+    "tn": 200,
+    "fp": 0,
+    "benign_total": 200,
+    "malicious_total": 200,
+    "tpr": 0.995,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9722,
+      0.9991
+    ],
+    "fpr_wilson_95": [
+      0,
+      0.0188
+    ],
+    "precision": 1.0,
+    "recall": 0.995,
+    "f1": 0.997494,
+    "accuracy": 0.9975
+  },
+  "syringePump_oat_attack": {
+    "tp": 198,
+    "fn": 2,
+    "tn": 200,
+    "fp": 0,
+    "benign_total": 200,
+    "malicious_total": 200,
+    "tpr": 0.99,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9643,
+      0.9973
+    ],
+    "fpr_wilson_95": [
+      0,
+      0.0188
+    ],
+    "precision": 1.0,
+    "recall": 0.99,
+    "f1": 0.994975,
+    "accuracy": 0.995
+  },
+  "syringe_pump_acfa_attack": {
+    "tp": 200,
+    "fn": 0,
+    "tn": 200,
+    "fp": 0,
+    "benign_total": 200,
+    "malicious_total": 200,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9812,
+      1
+    ],
+    "fpr_wilson_95": [
+      0,
+      0.0188
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "overall_cfa_s2": {
+    "tp": 597,
+    "fn": 3,
+    "tn": 600,
+    "fp": 0,
+    "benign_total": 600,
+    "malicious_total": 600,
+    "tpr": 0.995,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9854,
+      0.9983
+    ],
+    "fpr_wilson_95": [
+      0,
+      0.0064
+    ],
+    "precision": 1.0,
+    "recall": 0.995,
+    "f1": 0.997494,
+    "accuracy": 0.9975
+  },
+  "distinct_path_ids": 1200,
+  "distinct_app_cfm_pairs": 1197,
+  "cross_class_cfm_collisions": 3,
+  "evaluation_protocol": "Constructed address sequences. Benign digests form the reference. Board samples are separate. No paired write counts for the model collisions.",
+  "hw_parity": {
+    "tested": 77,
+    "matched": 77,
+    "parity_rate": 1.0,
+    "comparison": "board_decision_vs_label",
+    "rule": "completion status and control-flow digest",
+    "status_counts": {
+      "returned": 60,
+      "blocked_bsl": 17
+    },
+    "reference_digests": {
+      "ACFA_demo_attack": [
+        "0x5986a674",
+        "0xe406273e"
+      ],
+      "syringe_pump_acfa_attack": [
+        "0x332fa259",
+        "0xe406286a"
+      ],
+      "syringePump_oat_attack": [
+        "0x6a69687a",
+        "0x7f29bd9b"
+      ]
+    },
+    "reference_executions": 6,
+    "metrics": {
+      "tp": 47,
+      "fn": 0,
+      "tn": 30,
+      "fp": 0,
+      "benign_total": 30,
+      "malicious_total": 47,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.9244,
+        1
+      ],
+      "fpr_wilson_95": [
+        0,
+        0.1135
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "returned_only": {
+      "tp": 30,
+      "fn": 0,
+      "tn": 30,
+      "fp": 0,
+      "benign_total": 30,
+      "malicious_total": 30,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.8865,
+        1
+      ],
+      "fpr_wilson_95": [
+        0,
+        0.1135
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "in_application": {
+      "tp": 32,
+      "fn": 0,
+      "tn": 30,
+      "fp": 0,
+      "benign_total": 30,
+      "malicious_total": 32,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.8928,
+        1
+      ],
+      "fpr_wilson_95": [
+        0,
+        0.1135
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "statically_excluded": 108,
+    "nonreference_benign": {
+      "tp": 0,
+      "fn": 0,
+      "tn": 27,
+      "fp": 0,
+      "benign_total": 27,
+      "malicious_total": 0,
+      "tpr": null,
+      "fpr": 0.0,
+      "tpr_wilson_95": null,
+      "fpr_wilson_95": [
+        0,
+        0.1246
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0
+    },
+    "nonreference_program_digest_pairs": 3
+  }
+}

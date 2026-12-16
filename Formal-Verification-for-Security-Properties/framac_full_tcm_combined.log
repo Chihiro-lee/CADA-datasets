@@ -1,0 +1,839 @@
+[kernel] Parsing check_CADA_api.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function KeyGen
+[rte:annot] annotating function SHA_2
+[rte:annot] annotating function XorResult
+[rte:annot] annotating function XorResult1
+[rte:annot] annotating function check_write_addr_range_model
+[rte:annot] annotating function combine_uint32_to_uint64
+[rte:annot] annotating function get_hex_char
+[rte:annot] annotating function load_be32
+[rte:annot] annotating function read_mov_fun
+[rte:annot] annotating function safe_call_fun
+[rte:annot] annotating function safe_call_sha256_fun
+[rte:annot] annotating function safe_calla_fun
+[rte:annot] annotating function safe_calla_sha256_fun
+[rte:annot] annotating function safe_ret_fun
+[rte:annot] annotating function safe_ret_sha256_fun
+[rte:annot] annotating function safe_reta_fun
+[rte:annot] annotating function safe_reta_sha256_fun
+[rte:annot] annotating function sha256_compute
+[rte:annot] annotating function sha256_compute_no_send
+[rte:annot] annotating function sha256_send
+[rte:annot] annotating function sha256_send_with_write_count
+[rte:annot] annotating function sha256_update_chain
+[rte:annot] annotating function shaHelper
+[rte:annot] annotating function store_be32
+[rte:annot] annotating function uart_send_byte
+[rte:annot] annotating function uart_send_hex_data
+[rte:annot] annotating function uint16_to_bytes
+[rte:annot] annotating function uint32_to_bytes
+[rte:annot] annotating function uint64_to_bytes
+[rte:annot] annotating function write_add_fun
+[rte:annot] annotating function write_addc_fun
+[rte:annot] annotating function write_addcx_fun
+[rte:annot] annotating function write_addx_fun
+[rte:annot] annotating function write_dadd_fun
+[rte:annot] annotating function write_daddx_fun
+[rte:annot] annotating function write_mov_checked_fun
+[rte:annot] annotating function write_mov_fun
+[rte:annot] annotating function write_movx_fun
+[rte:annot] annotating function write_sub_fun
+[rte:annot] annotating function write_subc_fun
+[rte:annot] annotating function write_subcx_fun
+[rte:annot] annotating function write_subx_fun
+[rte:annot] annotating function write_xor_fun
+[rte:annot] annotating function write_xorx_fun
+[wp] Computing [100 goals...]
+[wp] Computing [200 goals...]
+[wp] Computing [300 goals...]
+[wp] Computing [400 goals...]
+[wp] Computing [500 goals...]
+[wp] Computing [600 goals...]
+[wp] Computing [700 goals...]
+[wp] Computing [800 goals...]
+[wp] Computing [900 goals...]
+[wp] Computing [1000 goals...]
+[wp] 1060 goals scheduled
+[wp] Proved goals: 1112 / 1112
+  Terminating:      26
+  Unreachable:      26
+  Qed:             759 (2ms-11ms-3.0s)
+  Alt-Ergo 2.6.0:  261 (15ms-38ms-677ms)
+  CVC4 1.8:         40 (22ms-37ms-69ms)
+[wp] check_CADA_api.c:381: Warning: 
+  Memory model hypotheses for function 'uart_send_byte':
+  /*@ behavior wp_typed:
+        requires \separated(UCA1TXBUF, &UCA1TXBUF); */
+  void uart_send_byte(uint8_t byte);
+[wp] check_CADA_api.c:405: Warning: 
+  Memory model hypotheses for function 'uart_send_hex_data':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(data + (..), (char const *)hex_chars + (..), &UCA1TXBUF);
+       requires
+         \separated(UCA1TXBUF, (char const *)hex_chars + (..), &UCA1TXBUF);
+     */
+  void uart_send_hex_data(uint8_t *data, uint8_t length);
+[wp] check_CADA_api.c:472: Warning: 
+  Memory model hypotheses for function 'XorResult':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)write_count_bytes + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_xor, &write_count
+           );
+     */
+  void XorResult(void);
+[wp] check_CADA_api.c:500: Warning: 
+  Memory model hypotheses for function 'XorResult1':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_xor, &write_count
+           );
+     */
+  void XorResult1(void);
+[wp] check_CADA_api.c:564: Warning: 
+  Memory model hypotheses for function 'safe_call_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_key, &address_xor, &key_cnt, &write_count,
+           &random_index, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           {reg_r4_0, reg_r5_0, reg_r6_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           dest, (char const *)hex_chars + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_key, &address_xor, &key_cnt, &write_count,
+           &random_index, &tmp_r4, &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_r6_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+     */
+  void safe_call_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                     uint16_t *reg_r6_0, uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:635: Warning: 
+  Memory model hypotheses for function 'safe_calla_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_key, &address_xor, &key_cnt, &write_count,
+           &random_index, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           {reg_r4_0, reg_r5_0, reg_r6_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           dest, (char const *)hex_chars + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_key, &address_xor, &key_cnt, &write_count,
+           &random_index, &tmp_r4, &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_r6_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest
+           );
+     */
+  void safe_calla_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:703: Warning: 
+  Memory model hypotheses for function 'safe_ret_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_key, &address_xor, &key_cnt, &write_count,
+           &random_index, &tmp_r4, &reg_r6,
+           {reg_r4_0, reg_sp_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_r6, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_sp_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+     */
+  void safe_ret_fun(uint16_t *reg_r4_0, uint16_t *reg_sp_0, uint16_t *reg_r8_0,
+                    uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:765: Warning: 
+  Memory model hypotheses for function 'safe_reta_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)send_bytes + (..),
+           &UCA1TXBUF, &address_key, &address_xor, &key_cnt, &write_count,
+           &random_index, &tmp_r4, &reg_r6,
+           {reg_r4_0, reg_sp_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_r6, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_sp_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)send_bytes + (..), &UCA1TXBUF, &address_key,
+           &address_xor, &key_cnt, &write_count, &random_index, &tmp_r4,
+           &reg_r6
+           );
+     */
+  void safe_reta_fun(uint16_t *reg_r4_0, uint16_t *reg_sp_0,
+                     uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:804: Warning: 
+  Memory model hypotheses for function 'write_mov_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_mov_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                     uint16_t *reg_r6_0, uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:842: Warning: 
+  Memory model hypotheses for function 'write_movx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_movx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:880: Warning: 
+  Memory model hypotheses for function 'write_xor_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_xor_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                     uint16_t *reg_r6_0, uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:918: Warning: 
+  Memory model hypotheses for function 'write_xorx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_xorx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:956: Warning: 
+  Memory model hypotheses for function 'write_add_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_add_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                     uint16_t *reg_r6_0, uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:995: Warning: 
+  Memory model hypotheses for function 'write_addx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_addx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1033: Warning: 
+  Memory model hypotheses for function 'write_addc_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_addc_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1071: Warning: 
+  Memory model hypotheses for function 'write_addcx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_addcx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                       uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                       uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1109: Warning: 
+  Memory model hypotheses for function 'write_dadd_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_dadd_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1147: Warning: 
+  Memory model hypotheses for function 'write_daddx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_daddx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                       uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                       uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1185: Warning: 
+  Memory model hypotheses for function 'write_sub_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_sub_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                     uint16_t *reg_r6_0, uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1222: Warning: 
+  Memory model hypotheses for function 'write_subx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_subx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1260: Warning: 
+  Memory model hypotheses for function 'write_subc_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_subc_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                      uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                      uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1297: Warning: 
+  Memory model hypotheses for function 'write_subcx_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, {reg_r4_0, reg_r5_0, reg_r6_0 + (..), reg_r8_0, reg_sr_0}
+           );
+       requires \separated(reg_r6_0, &FCTL3);
+       requires \separated(reg_r8_0, &FCTL3);
+       requires \separated(reg_sr_0, &FCTL3);
+     */
+  void write_subcx_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                       uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                       uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1336: Warning: 
+  Memory model hypotheses for function 'read_mov_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig,
+           {reg_r4_0, reg_r5_0, reg_r6_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           DFI_MAX, &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig
+           );
+       requires
+         \separated(
+           FCTL1, &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig
+           );
+       requires
+         \separated(
+           FCTL3, &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig
+           );
+       requires
+         \separated(
+           reg_r4_0, &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig
+           );
+       requires
+         \separated(
+           reg_r6_0, &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig
+           );
+       requires
+         \separated(
+           reg_sr_0, &FCTL3, &FCTL1, &tmp_r4, &DFI_MAX, &DFI_MIN, &DFI_MAX_Orig
+           );
+     */
+  void read_mov_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0, uint16_t *reg_r6_0,
+                    uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1907: Warning: 
+  Memory model hypotheses for function 'sha256_send':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), &UCA1TXBUF
+           );
+     */
+  void sha256_send(void);
+[wp] check_CADA_api.c:1880: Warning: 
+  Memory model hypotheses for function 'sha256_compute':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &r6_value
+           );
+     */
+  void sha256_compute(void);
+[wp] check_CADA_api.c:1453: Warning: 
+  Memory model hypotheses for function 'safe_call_sha256_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)g_sha256_state + (..),
+           (uint8_t *)g_msg40 + (..), &UCA1TXBUF, &write_count, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest, &r6_value,
+           {reg_r4_0, reg_r5_0, reg_r6_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           dest, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_r6_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+     */
+  void safe_call_sha256_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                            uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                            uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1523: Warning: 
+  Memory model hypotheses for function 'safe_calla_sha256_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)g_sha256_state + (..),
+           (uint8_t *)g_msg40 + (..), &UCA1TXBUF, &write_count, &tmp_r4,
+           &tmp_r5, &tmp_r6, &dest, &r6_value,
+           {reg_r4_0, reg_r5_0, reg_r6_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           dest, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_r6_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &tmp_r5, &tmp_r6, &dest,
+           &r6_value
+           );
+     */
+  void safe_calla_sha256_fun(uint16_t *reg_r4_0, uint16_t *reg_r5_0,
+                             uint16_t *reg_r6_0, uint16_t *reg_r8_0,
+                             uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1590: Warning: 
+  Memory model hypotheses for function 'safe_ret_sha256_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)g_sha256_state + (..),
+           (uint8_t *)g_msg40 + (..), &UCA1TXBUF, &write_count, &tmp_r4,
+           &reg_r6, &r6_value, {reg_r4_0, reg_sp_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_r6, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_sp_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+     */
+  void safe_ret_sha256_fun(uint16_t *reg_r4_0, uint16_t *reg_sp_0,
+                           uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1652: Warning: 
+  Memory model hypotheses for function 'safe_reta_sha256_fun':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (char const *)hex_chars + (..), (uint8_t *)g_sha256_state + (..),
+           (uint8_t *)g_msg40 + (..), &UCA1TXBUF, &write_count, &tmp_r4,
+           &reg_r6, &r6_value, {reg_r4_0, reg_sp_0, reg_r8_0, reg_sr_0}
+           );
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_r4_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_r6, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_r8_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_sp_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+       requires
+         \separated(
+           reg_sr_0, (char const *)hex_chars + (..),
+           (uint8_t *)g_sha256_state + (..), (uint8_t *)g_msg40 + (..),
+           &UCA1TXBUF, &write_count, &tmp_r4, &reg_r6, &r6_value
+           );
+     */
+  void safe_reta_sha256_fun(uint16_t *reg_r4_0, uint16_t *reg_sp_0,
+                            uint16_t *reg_r8_0, uint16_t *reg_sr_0);
+[wp] check_CADA_api.c:1924: Warning: 
+  Memory model hypotheses for function 'sha256_send_with_write_count':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           UCA1TXBUF, (char const *)hex_chars + (..),
+           (uint8_t *)write_count_bytes + (..),
+           (uint8_t *)g_sha256_state + (..), &UCA1TXBUF, &write_count
+           );
+     */
+  void sha256_send_with_write_count(void);
+[wp] check_CADA_api.c:1732: Warning: 
+  Memory model hypotheses for function 'shaHelper':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (uint32_t const *)K256 + (..), {message + (..), Hash + (..)}
+           );
+       requires \separated(Hash + (0 .. 7), (uint32_t const *)K256 + (..));
+     */
+  static void shaHelper(uint32_t *message, uint32_t *Hash);
+[wp] check_CADA_api.c:1788: Warning: 
+  Memory model hypotheses for function 'SHA_2':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           (uint32_t const *)Initial_Hash + (..), {Message + (..), Hash + (..)}
+           );
+       requires
+         \separated(Hash + (0 .. 7), (uint32_t const *)Initial_Hash + (..));
+       requires
+         \separated(Message + (0 .. 31), (uint32_t const *)Initial_Hash + (..));
+     */
+  static void SHA_2(uint32_t *Message, uint32_t MessageLengthBytes,
+                    uint32_t *Hash);

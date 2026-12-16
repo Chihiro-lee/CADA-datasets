@@ -1,0 +1,449 @@
+{
+  "repeats": 5,
+  "gie_enabled_verified": true,
+  "raw": {
+    "empty_marker": {
+      "samples": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean": 1,
+      "min": 1,
+      "max": 1,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_coarse_marker": {
+      "samples": [
+        187,
+        187,
+        187,
+        187,
+        187
+      ],
+      "mean": 187,
+      "min": 187,
+      "max": 187,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_coarse_dint": {
+      "samples": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mean": 45,
+      "min": 45,
+      "max": 45,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_call_xor_marker": {
+      "samples": [
+        377,
+        377,
+        377,
+        377,
+        377
+      ],
+      "mean": 377,
+      "min": 377,
+      "max": 377,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_call_xor_dint": {
+      "samples": [
+        185,
+        185,
+        185,
+        185,
+        185
+      ],
+      "mean": 185,
+      "min": 185,
+      "max": 185,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_ret_xor_marker": {
+      "samples": [
+        391,
+        391,
+        391,
+        391,
+        391
+      ],
+      "mean": 391,
+      "min": 391,
+      "max": 391,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_ret_xor_dint": {
+      "samples": [
+        198,
+        198,
+        198,
+        198,
+        198
+      ],
+      "mean": 198,
+      "min": 198,
+      "max": 198,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "data_read_logging_marker": {
+      "samples": [
+        327,
+        327,
+        327,
+        327,
+        327
+      ],
+      "mean": 327,
+      "min": 327,
+      "max": 327,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "data_read_logging_dint": {
+      "samples": [
+        136,
+        136,
+        136,
+        136,
+        136
+      ],
+      "mean": 136,
+      "min": 136,
+      "max": 136,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_1_marker": {
+      "samples": [
+        245,
+        245,
+        245,
+        245,
+        245
+      ],
+      "mean": 245,
+      "min": 245,
+      "max": 245,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_1_dint": {
+      "samples": [
+        103,
+        103,
+        103,
+        103,
+        103
+      ],
+      "mean": 103,
+      "min": 103,
+      "max": 103,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_8_marker": {
+      "samples": [
+        322,
+        322,
+        322,
+        322,
+        322
+      ],
+      "mean": 322,
+      "min": 322,
+      "max": 322,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_8_dint": {
+      "samples": [
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "mean": 180,
+      "min": 180,
+      "max": 180,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_14_marker": {
+      "samples": [
+        388,
+        388,
+        388,
+        388,
+        388
+      ],
+      "mean": 388,
+      "min": 388,
+      "max": 388,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_14_dint": {
+      "samples": [
+        246,
+        246,
+        246,
+        246,
+        246
+      ],
+      "mean": 246,
+      "min": 246,
+      "max": 246,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_26_marker": {
+      "samples": [
+        520,
+        520,
+        520,
+        520,
+        520
+      ],
+      "mean": 520,
+      "min": 520,
+      "max": 520,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_26_dint": {
+      "samples": [
+        378,
+        378,
+        378,
+        378,
+        378
+      ],
+      "mean": 378,
+      "min": 378,
+      "max": 378,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_37_marker": {
+      "samples": [
+        641,
+        641,
+        641,
+        641,
+        641
+      ],
+      "mean": 641,
+      "min": 641,
+      "max": 641,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_37_dint": {
+      "samples": [
+        499,
+        499,
+        499,
+        499,
+        499
+      ],
+      "mean": 499,
+      "min": 499,
+      "max": 499,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_79_marker": {
+      "samples": [
+        1103,
+        1103,
+        1103,
+        1103,
+        1103
+      ],
+      "mean": 1103,
+      "min": 1103,
+      "max": 1103,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_79_dint": {
+      "samples": [
+        961,
+        961,
+        961,
+        961,
+        961
+      ],
+      "mean": 961,
+      "min": 961,
+      "max": 961,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_80_marker": {
+      "samples": [
+        1114,
+        1114,
+        1114,
+        1114,
+        1114
+      ],
+      "mean": 1114,
+      "min": 1114,
+      "max": 1114,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "write_counting_wr_80_dint": {
+      "samples": [
+        972,
+        972,
+        972,
+        972,
+        972
+      ],
+      "mean": 972,
+      "min": 972,
+      "max": 972,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_call_hash_marker": {
+      "samples": [
+        63695,
+        63695,
+        63695,
+        63695,
+        63695
+      ],
+      "mean": 63695,
+      "min": 63695,
+      "max": 63695,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_call_hash_dint": {
+      "samples": [
+        63503,
+        63503,
+        63503,
+        63503,
+        63503
+      ],
+      "mean": 63503,
+      "min": 63503,
+      "max": 63503,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_ret_hash_marker": {
+      "samples": [
+        63709,
+        63709,
+        63709,
+        63709,
+        63709
+      ],
+      "mean": 63709,
+      "min": 63709,
+      "max": 63709,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    },
+    "cf_ret_hash_dint": {
+      "samples": [
+        63516,
+        63516,
+        63516,
+        63516,
+        63516
+      ],
+      "mean": 63516,
+      "min": 63516,
+      "max": 63516,
+      "gie_start_all_1": true,
+      "gie_end_all_1": true
+    }
+  },
+  "derived": {
+    "empty_marker_cycles": 1,
+    "write_counting_coarse_marker_net_cycles": 186,
+    "write_counting_coarse_single_dint_cycles": 45,
+    "write_counting_wr_table_scaling": {
+      "1": {
+        "marker_net_cycles": 244,
+        "single_dint_cycles": 103,
+        "single_dint_us_at_16mhz": 6.44
+      },
+      "8": {
+        "marker_net_cycles": 321,
+        "single_dint_cycles": 180,
+        "single_dint_us_at_16mhz": 11.25
+      },
+      "14": {
+        "marker_net_cycles": 387,
+        "single_dint_cycles": 246,
+        "single_dint_us_at_16mhz": 15.38
+      },
+      "26": {
+        "marker_net_cycles": 519,
+        "single_dint_cycles": 378,
+        "single_dint_us_at_16mhz": 23.63
+      },
+      "37": {
+        "marker_net_cycles": 640,
+        "single_dint_cycles": 499,
+        "single_dint_us_at_16mhz": 31.19
+      },
+      "79": {
+        "marker_net_cycles": 1102,
+        "single_dint_cycles": 961,
+        "single_dint_us_at_16mhz": 60.06
+      },
+      "80": {
+        "marker_net_cycles": 1113,
+        "single_dint_cycles": 972,
+        "single_dint_us_at_16mhz": 60.75
+      }
+    },
+    "cf_call_xor_marker_net_cycles": 376,
+    "cf_call_xor_single_dint_cycles": 185,
+    "cf_ret_xor_marker_net_cycles": 390,
+    "cf_ret_xor_single_dint_cycles": 198,
+    "cf_call_hash_marker_net_cycles": 63694,
+    "cf_call_hash_single_dint_cycles": 63503,
+    "cf_ret_hash_marker_net_cycles": 63708,
+    "cf_ret_hash_single_dint_cycles": 63516,
+    "data_read_logging_marker_net_cycles": 326,
+    "data_read_logging_single_dint_cycles": 136,
+    "dint_xor_wroff_max_cycles": 198,
+    "dint_xor_wroff_us_at_16mhz": 12.38,
+    "dint_xor_wron_80entries_fallback_cycles": 972,
+    "dint_xor_wron_80entries_us_at_16mhz": 60.75,
+    "dint_hash_max_cycles": 63516,
+    "dint_hash_max_us_at_16mhz": 3969.75
+  },
+  "verify_revive_reference": {
+    "M1_avg_virtualized_write_cycles": 335316,
+    "M2_nvm_256b_median_cycles": 791361,
+    "M4a_verify_compute_median_cycles": 62261695,
+    "M4b_verify_full_median_cycles": 63395108,
+    "M4c_uart_emit_median_cycles": 346600
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "DF_attack_global": {
+    "tp": 1000,
+    "fn": 0,
+    "tn": 1000,
+    "fp": 0,
+    "benign_total": 1000,
+    "malicious_total": 1000,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9962,
+      1
+    ],
+    "fpr_wilson_95": [
+      0.0,
+      0.0038
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "rejection_reasons": {
+      "toctou_count_out_of_range+toctou_write_addr_violation": 1000
+    },
+    "rejections_without_reason": 0,
+    "reason_source": "Recomputed from the archived host evaluation. Original reason fields were empty.",
+    "records_by_violation_kind": {
+      "toctou_count_out_of_range": 1000,
+      "toctou_write_addr_violation": 1000
+    },
+    "events_by_violation_kind": {
+      "toctou_count_out_of_range": 1000,
+      "toctou_write_addr_violation": 3042
+    },
+    "compiler_flags": [
+      "-O3",
+      "-fno-aggressive-loop-optimizations",
+      "-fno-toplevel-reorder",
+      "-fno-zero-initialized-in-bss"
+    ]
+  },
+  "DF_attack_local": {
+    "tp": 1000,
+    "fn": 0,
+    "tn": 1000,
+    "fp": 0,
+    "benign_total": 1000,
+    "malicious_total": 1000,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9962,
+      1
+    ],
+    "fpr_wilson_95": [
+      0.0,
+      0.0038
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "rejection_reasons": {
+      "df_out_of_range+toctou_count_out_of_range+toctou_write_addr_violation": 1000
+    },
+    "rejections_without_reason": 0,
+    "reason_source": "Recomputed from the archived host evaluation. Original reason fields were empty.",
+    "records_by_violation_kind": {
+      "df_out_of_range": 1000,
+      "toctou_count_out_of_range": 1000,
+      "toctou_write_addr_violation": 1000
+    },
+    "events_by_violation_kind": {
+      "df_out_of_range": 2983,
+      "toctou_count_out_of_range": 1000,
+      "toctou_write_addr_violation": 3006
+    },
+    "compiler_flags": [
+      "-O3",
+      "-fno-aggressive-loop-optimizations",
+      "-fno-toplevel-reorder",
+      "-fno-zero-initialized-in-bss"
+    ]
+  }
+}

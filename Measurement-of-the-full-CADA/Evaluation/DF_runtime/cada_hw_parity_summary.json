@@ -1,0 +1,70 @@
+{
+  "DF_attack_global": {
+    "tp": 25,
+    "fn": 0,
+    "tn": 25,
+    "fp": 0,
+    "benign_total": 25,
+    "malicious_total": 25,
+    "tpr": 1.0,
+    "tpr_wilson_95": [
+      0.8668,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_wilson_95": [
+      0.0,
+      0.1332
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "samples_tested": 50,
+    "r8_exact_matches": 50,
+    "dfi_words_bit_exact_matches": 50,
+    "decision_parity_matches": 50,
+    "benign_r8_envelope": [
+      1,
+      6
+    ],
+    "benign_dfi_count_envelope": [
+      1,
+      6
+    ]
+  },
+  "DF_attack_local": {
+    "tp": 25,
+    "fn": 0,
+    "tn": 25,
+    "fp": 0,
+    "benign_total": 25,
+    "malicious_total": 25,
+    "tpr": 1.0,
+    "tpr_wilson_95": [
+      0.8668,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_wilson_95": [
+      0.0,
+      0.1332
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "samples_tested": 50,
+    "r8_exact_matches": 50,
+    "dfi_words_bit_exact_matches": 50,
+    "decision_parity_matches": 50,
+    "benign_r8_envelope": [
+      11,
+      16
+    ],
+    "benign_dfi_count_envelope": [
+      9,
+      19
+    ]
+  }
+}

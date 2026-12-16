@@ -1,0 +1,45 @@
+ABI 9.2.0 MSP430F5529 large, char unsigned, little endian
+PASS 14 type sizes/alignments, 29 header constants, vector 47, 20-bit address domain
+NATIVE TCM/core/ext_modules/KeyGen.c 1 KeyGen
+NATIVE TCM/core/ext_modules/XorCompute.c 9 XorResult XorResult1 combine_uint32_to_uint64 uart_send_byte uart_send_hex_data uint16_to_bytes uint32_to_bytes uint64_to_bytes uint8_to_bytes
+NATIVE TCM/core/ext_modules/secureUpdate.c 11 INTERRUPT_ISR copySegment deploy field16 launchVerification load_elf_segment overWriteMemory receiveChunk receiveUpdate reserveUpdate secureUpdate
+NATIVE TCM/core/ext_modules/secureValue.c 1 secureValue
+NATIVE TCM/core/ext_modules/sha256_msp430.c 10 SHA_2 load_be32 sha256_compute sha256_compute_no_send sha256_reset sha256_send sha256_send_with_write_count sha256_update_chain shaHelper store_be32
+NATIVE TCM/core/src/core.c 26 USCI_A1_ISR allowedWrite binarySearch cadaDmaRead cfiCheck checkAddress checkCall checkCallA checkDouble checkMovePC codeLong codeWord eraseBank flushBufferToFlash historyAt isImmediateSafeValue isMoveToReg launchAppCode secureBoot validDmaRead verify verifyBoot verifyCallPrefix verifyStep verifyWritePrefix waitFlashBusy
+NATIVE TCM/core/src/secureContextSwitch.c 2 secureCleaner secureRestorer
+NATIVE TCM/core/src/write_addr_table.c 0
+NATIVE TCM/core/src/RAhook.h 2 cada_exit initUART
+PASS 62 native C definitions match the WP inventory, warning checks passed
+virt_fun allocated bytes SHA256 c65e6fe5ae35eab9d3668b562f3411536265503e02bc53678b35e0e925358546
+PASS 11 linked core objects, 31 transfers, 63 vectors, reset, UART, MMIO, stack initialization
+PASS 144 disjoint sized symbols and scratch slots, aligned range tables, default WR on
+STACK estimate bytes: boot/update/DMA 224, UART interrupt 92, available 770, CF helper 370
+Assumes bounded compiler-helper frames (32 bytes), no nested interrupts, and reserved application stack
+UPDATE package 456 bytes, ELF entry 0x4400, main 0x4570, text 392 bytes
+SIM PASS 72 checkpoints verified start_T mov movx xor xorx add addx addc addcx dadd daddx sub subx subc subcx movb movxb xorb addb subb logged_1 readout_1 logged_2 readout_2 empty_readout br bra call calla ret reta xor_hook hash_hook idle_ret idle_reta dispatch restore begin_0 received_0 begin_1 received_1 original_package start_U updated_main begin_0 received_0 begin_1 received_1 begin_2 received_2 deployed start_U updated_main reverified start_R updated_main slot_3 slot_4 slot_5 slot_6 slot_7 slot_8 slot_9 slot_10 slot_11 slot_12 slot_13 slot_14 slot_15 slot_16 slots_full
+SIM warning: 0x0144 read reported as unimplemented HW MULT. No physical flash timing or erase claim.
+virt_fun_hash allocated bytes SHA256 6d5d2dec37cce66530207af3ae562805c5ee55333c5f9bee5a0a0774006e43ca
+PASS 11 linked core objects, 31 transfers, 63 vectors, reset, UART, MMIO, stack initialization
+PASS 144 disjoint sized symbols and scratch slots, aligned range tables, default WR on
+STACK estimate bytes: boot/update/DMA 224, UART interrupt 92, available 770, CF helper 370
+Assumes bounded compiler-helper frames (32 bytes), no nested interrupts, and reserved application stack
+UPDATE package 456 bytes, ELF entry 0x4400, main 0x4570, text 392 bytes
+SIM PASS 72 checkpoints verified start_T mov movx xor xorx add addx addc addcx dadd daddx sub subx subc subcx movb movxb xorb addb subb logged_1 readout_1 logged_2 readout_2 empty_readout br bra call calla ret reta xor_hook hash_hook idle_ret idle_reta dispatch restore begin_0 received_0 begin_1 received_1 original_package start_U updated_main begin_0 received_0 begin_1 received_1 begin_2 received_2 deployed start_U updated_main reverified start_R updated_main slot_3 slot_4 slot_5 slot_6 slot_7 slot_8 slot_9 slot_10 slot_11 slot_12 slot_13 slot_14 slot_15 slot_16 slots_full
+SIM warning: 0x0144 read reported as unimplemented HW MULT. No physical flash timing or erase claim.
+virt_fun_withoutMeasurement allocated bytes SHA256 b6d720dd5fca9473f8966233ae56efd9eb6df405dfb83d9e73b4968b124aeba8
+PASS 11 linked core objects, 31 transfers, 63 vectors, reset, UART, MMIO, stack initialization
+PASS 144 disjoint sized symbols and scratch slots, aligned range tables, default WR on
+STACK estimate bytes: boot/update/DMA 224, UART interrupt 92, available 770, CF helper 370
+Assumes bounded compiler-helper frames (32 bytes), no nested interrupts, and reserved application stack
+UPDATE package 456 bytes, ELF entry 0x4400, main 0x4570, text 392 bytes
+SIM PASS 72 checkpoints verified start_T mov movx xor xorx add addx addc addcx dadd daddx sub subx subc subcx movb movxb xorb addb subb logged_1 readout_1 logged_2 readout_2 empty_readout br bra call calla ret reta xor_hook hash_hook idle_ret idle_reta dispatch restore begin_0 received_0 begin_1 received_1 original_package start_U updated_main begin_0 received_0 begin_1 received_1 begin_2 received_2 deployed start_U updated_main reverified start_R updated_main slot_3 slot_4 slot_5 slot_6 slot_7 slot_8 slot_9 slot_10 slot_11 slot_12 slot_13 slot_14 slot_15 slot_16 slots_full
+SIM warning: 0x0144 read reported as unimplemented HW MULT. No physical flash timing or erase claim.
+virt_fun_hash_withoutMeasurement allocated bytes SHA256 b0fb553f9842c9ffb0118fb1721e3f8b6d821e089575c5a14e9e5584cac48202
+PASS 11 linked core objects, 31 transfers, 63 vectors, reset, UART, MMIO, stack initialization
+PASS 144 disjoint sized symbols and scratch slots, aligned range tables, default WR on
+STACK estimate bytes: boot/update/DMA 224, UART interrupt 92, available 770, CF helper 370
+Assumes bounded compiler-helper frames (32 bytes), no nested interrupts, and reserved application stack
+UPDATE package 456 bytes, ELF entry 0x4400, main 0x4570, text 392 bytes
+SIM PASS 72 checkpoints verified start_T mov movx xor xorx add addx addc addcx dadd daddx sub subx subc subcx movb movxb xorb addb subb logged_1 readout_1 logged_2 readout_2 empty_readout br bra call calla ret reta xor_hook hash_hook idle_ret idle_reta dispatch restore begin_0 received_0 begin_1 received_1 original_package start_U updated_main begin_0 received_0 begin_1 received_1 begin_2 received_2 deployed start_U updated_main reverified start_R updated_main slot_3 slot_4 slot_5 slot_6 slot_7 slot_8 slot_9 slot_10 slot_11 slot_12 slot_13 slot_14 slot_15 slot_16 slots_full
+SIM warning: 0x0144 read reported as unimplemented HW MULT. No physical flash timing or erase claim.
+PASS 4 builds

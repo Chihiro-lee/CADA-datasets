@@ -1,0 +1,438 @@
+{
+  "schema": "cada-verifier-db-v1",
+  "app": "DF_attack_local",
+  "r5_ranges": {
+    "0x45e0": {
+      "addressing": "#0x5a80, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 23168,
+          "max": 23168,
+          "source": "register"
+        }
+      ]
+    },
+    "0x4608": {
+      "addressing": "#1, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 1,
+          "max": 1,
+          "source": "register"
+        }
+      ]
+    },
+    "0x461a": {
+      "addressing": "#1, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 1,
+          "max": 1,
+          "source": "register"
+        }
+      ]
+    },
+    "0x462c": {
+      "addressing": "#1, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 1,
+          "max": 1,
+          "source": "register"
+        }
+      ]
+    },
+    "0x463e": {
+      "addressing": "#1, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 1,
+          "max": 1,
+          "source": "register"
+        }
+      ]
+    },
+    "0x4650": {
+      "addressing": "#1, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 1,
+          "max": 1,
+          "source": "register"
+        }
+      ]
+    },
+    "0x4662": {
+      "addressing": "#0x202, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 514,
+          "max": 514,
+          "source": "register"
+        }
+      ]
+    },
+    "0x4676": {
+      "addressing": "#0x202, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 514,
+          "max": 514,
+          "source": "register"
+        }
+      ]
+    },
+    "0x468a": {
+      "addressing": "#0x202, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 514,
+          "max": 514,
+          "source": "register"
+        }
+      ]
+    },
+    "0x469e": {
+      "addressing": "#0x202, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 514,
+          "max": 514,
+          "source": "register"
+        }
+      ]
+    },
+    "0x46b6": {
+      "addressing": "@R10, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "user_input"
+        }
+      ]
+    },
+    "0x46e0": {
+      "addressing": "R12, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "user_input"
+        }
+      ]
+    },
+    "0x46ee": {
+      "addressing": "@R14, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x4700": {
+      "addressing": "@R10+, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 0,
+          "max": 255,
+          "source": "user_input"
+        }
+      ]
+    },
+    "0x4716": {
+      "addressing": "0x6(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x4728": {
+      "addressing": "0x7(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x473a": {
+      "addressing": "0x8(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x474c": {
+      "addressing": "0x9(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x475e": {
+      "addressing": "0xa(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x4770": {
+      "addressing": "0xb(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x4782": {
+      "addressing": "0xc(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x4794": {
+      "addressing": "0xd(SP), R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    },
+    "0x47a6": {
+      "addressing": "R12, R5",
+      "intervals": [
+        {
+          "type": "uint16",
+          "min": 2,
+          "max": 2,
+          "source": "memory"
+        }
+      ]
+    }
+  },
+  "write_counts": {
+    "0x47cc": [
+      [
+        11,
+        16
+      ]
+    ]
+  },
+  "write_addr_ranges": {
+    "site_ranges": {
+      "0x45ee": {
+        "site_ret_pc": 17902,
+        "call_pc": 17898,
+        "kind": "movx",
+        "ranges": [
+          [
+            348,
+            348
+          ]
+        ]
+      },
+      "0x4614": {
+        "site_ret_pc": 17940,
+        "call_pc": 17936,
+        "kind": "movb",
+        "ranges": [
+          [
+            17383,
+            17383
+          ]
+        ]
+      },
+      "0x4626": {
+        "site_ret_pc": 17958,
+        "call_pc": 17954,
+        "kind": "movb",
+        "ranges": [
+          [
+            17384,
+            17384
+          ]
+        ]
+      },
+      "0x4638": {
+        "site_ret_pc": 17976,
+        "call_pc": 17972,
+        "kind": "movb",
+        "ranges": [
+          [
+            17385,
+            17385
+          ]
+        ]
+      },
+      "0x464a": {
+        "site_ret_pc": 17994,
+        "call_pc": 17990,
+        "kind": "movb",
+        "ranges": [
+          [
+            17386,
+            17386
+          ]
+        ]
+      },
+      "0x465c": {
+        "site_ret_pc": 18012,
+        "call_pc": 18008,
+        "kind": "movb",
+        "ranges": [
+          [
+            17387,
+            17387
+          ]
+        ]
+      },
+      "0x4670": {
+        "site_ret_pc": 18032,
+        "call_pc": 18028,
+        "kind": "mov",
+        "ranges": [
+          [
+            17388,
+            17388
+          ]
+        ]
+      },
+      "0x4684": {
+        "site_ret_pc": 18052,
+        "call_pc": 18048,
+        "kind": "mov",
+        "ranges": [
+          [
+            17390,
+            17390
+          ]
+        ]
+      },
+      "0x4698": {
+        "site_ret_pc": 18072,
+        "call_pc": 18068,
+        "kind": "mov",
+        "ranges": [
+          [
+            17392,
+            17392
+          ]
+        ]
+      },
+      "0x46ac": {
+        "site_ret_pc": 18092,
+        "call_pc": 18088,
+        "kind": "mov",
+        "ranges": [
+          [
+            17394,
+            17394
+          ]
+        ]
+      },
+      "0x46e8": {
+        "site_ret_pc": 18152,
+        "call_pc": 18148,
+        "kind": "movb",
+        "ranges": [
+          [
+            17383,
+            17387
+          ]
+        ]
+      },
+      "0x47b2": {
+        "site_ret_pc": 18354,
+        "call_pc": 18350,
+        "kind": "movxb",
+        "ranges": [
+          [
+            11270,
+            11270
+          ]
+        ]
+      }
+    },
+    "global_ranges": [
+      [
+        348,
+        348
+      ],
+      [
+        11270,
+        11270
+      ],
+      [
+        17380,
+        17380
+      ],
+      [
+        17383,
+        17388
+      ],
+      [
+        17390,
+        17390
+      ],
+      [
+        17392,
+        17392
+      ],
+      [
+        17394,
+        17394
+      ],
+      [
+        17396,
+        17396
+      ]
+    ]
+  },
+  "calibration_history": []
+}

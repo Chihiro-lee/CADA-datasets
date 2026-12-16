@@ -1,0 +1,41 @@
+set on_failure_script_quits
+go_msat
+msat_pick_state -v
+check_ltlspec_ic3 -i
+set cone_of_influence
+go
+check_ctlspec -p "AG EX TRUE"
+check_ctlspec -p "EF (prover_executing & prover_instrumented & measure_now)"
+check_ctlspec -p "EF (exec_state = validation & !image_instrumented & layout_valid & EX (exec_state = terminated))"
+check_ctlspec -p "EF (exec_state = validation & image_instrumented & !layout_valid & EX (exec_state = terminated))"
+check_ctlspec -p "EF (prover_executing & request = finish & EX (exec_state = waiting & EX prover_executing))"
+check_ctlspec -p "EF (exec_state = rd_gate & in_tcm_data)"
+check_ctlspec -p "EF (exec_state = wr_gate & in_tcm_data)"
+check_ctlspec -p "EF (exec_state = wr_gate & in_tcm_code)"
+check_ctlspec -p "EF (prover_executing & request = direct_dma)"
+check_ctlspec -p "EF (exec_state = dma_gate & dma_source = app_ro & EX DMA_APw)"
+check_ctlspec -p "EF (exec_state = dma_gate & dma_source = app_code & EX DMA_APw)"
+check_ctlspec -p "EF (exec_state = dma_gate & dma_source = app_ram & EX DMA_APw)"
+check_ctlspec -p "EF (exec_state = dma_gate & dma_source = other_source & EX (!DMA_APw & exec_state = restore))"
+check_ctlspec -p "EF (exec_state = dma_gate & !dma_destination_ram & EX !DMA_APw)"
+check_ctlspec -p "EF (exec_state = dma_gate & !dma_buffers_valid & EX !DMA_APw)"
+check_ctlspec -p "EF (exec_state = dma_gate & dma_busy & EX !DMA_APw)"
+check_ctlspec -p "EF (trampoline_call & EX (in_trampoline & interrupts_masked))"
+check_ctlspec -p "EF (in_trampoline & request = attest & EX (exec_state = restore))"
+check_ctlspec -p "EF (prover_executing & request = direct_entry)"
+check_ctlspec -p "EF (exec_state = cf_gate & !APx)"
+check_ctlspec -p "EF (ctrl_event & branch_target & EX ctrl_flow_measured)"
+check_ctlspec -p "EF (ctrl_event & !branch_target & in_app_code & EX ctrl_flow_measured)"
+check_ctlspec -p "EF (ctrl_event & linked_library_target & in_tcm_code & EX ctrl_flow_measured)"
+check_ctlspec -p "EF (prover_data_write & site_present & site_hit & !global_hit & EX mem_write_measured)"
+check_ctlspec -p "EF (prover_data_write & !site_present & global_hit & EX mem_write_measured)"
+check_ctlspec -p "EF (prover_illegal_write & within_bounds & site_present & !site_hit & global_hit)"
+check_ctlspec -p "EF (prover_illegal_write & within_bounds & !site_present & !global_hit)"
+check_ctlspec -p "EF (prover_illegal_write & word_access & in_ram & !even)"
+check_ctlspec -p "EF (prover_data_read & !last_log_word & EX (mem_read_measured & exec_state = restore))"
+check_ctlspec -p "EF (prover_data_read & last_log_word & EX (mem_read_measured & exec_state = terminated))"
+check_ctlspec -p "EF (write_range_violation & exec_state = terminated)"
+check_ctlspec -p "EF (send_request & EX (exec_state = first_hook & EX (exec_state = log_hook & EX (evidence_sent & sent_through_hook))))"
+check_ctlspec -p "EF (evidence_sent & EX (prover_executing & request = attest & EX (exec_state = first_hook)))"
+check_ctlspec -p "EF (ctrl_event & mem_write_count = 0ud16_1)"
+quit

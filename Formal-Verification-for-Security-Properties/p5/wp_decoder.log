@@ -1,0 +1,53 @@
+[kernel] Parsing p5.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function verifyCallPrefix
+[rte:annot] annotating function verifyWritePrefix
+[rte:annot] annotating function allowedWrite
+[rte:annot] annotating function checkMovePC
+[rte:annot] annotating function checkCall
+[rte:annot] annotating function checkDouble
+[rte:annot] annotating function checkCallA
+[rte:annot] annotating function checkAddress
+[rte:annot] annotating function verifyStep
+[wp] Computing [100 goals...]
+[wp] Computing [200 goals...]
+[wp] Computing [300 goals...]
+[wp] Computing [400 goals...]
+[wp] 469 goals scheduled
+[wp] Proved goals:  471 / 471
+  Terminating:       1
+  Unreachable:       1
+  Qed:             426 (1ms-33ms-960ms)
+  Alt-Ergo 2.6.0:   17 (48ms-159ms-560ms)
+  CVC4 1.8:         26 (53ms-420ms-1.4s)
+[wp] TCM/core/src/core.c:410: Warning: 
+  Memory model hypotheses for function 'historyAt':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           out, (InstructionHistory *)instHistory + (..), &historyIndex
+           );
+     */
+  static bool historyAt(uint8_t back, uint8_t historyCount,
+                        InstructionHistory *out);
+[wp] TCM/core/src/core.c:914: Warning: 
+  Memory model hypotheses for function 'verifyStep':
+  /*@
+     behavior wp_typed:
+       requires
+         \separated(
+           entry, (uint16_t *)p5_cfi + (..), (uint8_t *)p5_app + (..),
+           &appBottomText, &appTopText, &safe_br, &safe_bra, &safe_call,
+           &safe_calla, &safe_ret, &safe_reti, &safe_reta, &safe_mov,
+           &safe_movx, &safe_xor, &safe_xorx, &safe_add, &safe_addx,
+           &safe_addc, &safe_addcx, &safe_dadd, &safe_daddx, &safe_sub,
+           &safe_subx, &safe_subc, &safe_subcx, &receive_update_address,
+           &send_xor_address, &send_value_address, &safe_movb, &safe_movxb,
+           &safe_xorb, &safe_addb, &safe_subb, &read_mov, &p5_lib_start,
+           &p5_lib_end, &dma_read_address, &counterAlwDst, &counterBuffAlwDst,
+           &historyIndex, &cfiDataHolder, &interruptWord, &interruptPcOld
+           );
+     */
+  static bool verifyStep(uint32_t pc_old, uint16_t word, bool cfi,
+                         uint8_t historyCount, InstructionHistory *entry);

@@ -1,0 +1,10 @@
+[kernel] Parsing check_CADA_api.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function check_write_addr_range_model
+[rte:annot] annotating function write_mov_checked_fun
+[wp] 67 goals scheduled
+[wp] Proved goals:   69 / 69
+  Terminating:       1
+  Unreachable:       1
+  Qed:              44 (10ms-37ms-581ms)
+  Alt-Ergo 2.6.0:   23 (27ms-102ms-606ms)

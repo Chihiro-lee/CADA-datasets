@@ -1,0 +1,10 @@
+app,scheme,cycles_mean,cycles_min,cycles_max,repeats,flash_total_bytes,cycle_overhead_vs_original_large_pct,flash_overhead_vs_original_large_pct,measured_with_protocol,notes
+syringe,DFA-off,24474796,24474796,24474796,10,3866,0.24,19.54,yes,
+syringe,TOCTOU-off,24475115,24475115,24475115,10,3898,0.24,20.53,yes,
+syringe,full,24475476,24475476,24475476,10,4006,0.24,23.87,yes,
+temperature,DFA-off,1957985,1957985,1957985,10,2846,1.36,45.5,yes,
+temperature,TOCTOU-off,1971073.5,1971069,1971080,10,2878,2.03,47.14,yes,
+temperature,full,1971336.7,1971331,1971342,10,2986,2.05,52.66,yes,
+ultrasonic,DFA-off,1958986,1958986,1958986,10,2910,1.36,42.09,yes,
+ultrasonic,TOCTOU-off,1968417.8,1968408,1968428,10,2848,1.85,39.06,yes,
+ultrasonic,full,1968697.5,1968691,1968704,10,2956,1.86,44.34,yes,

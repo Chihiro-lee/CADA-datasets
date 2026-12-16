@@ -1,0 +1,618 @@
+{
+  "total_sessions": 215,
+  "board_sessions": 215,
+  "archived_sessions": 0,
+  "categories": {
+    "benign_inplace_hw": 50,
+    "attack_inplace_hw": 50,
+    "benign_s2_hw_wron": 10,
+    "attack_s2_extra_write_hw_wron": 5,
+    "heldout_benign": 100
+  },
+  "sessions_csv": "toctou_s2_sessions.csv",
+  "primary_sessions": 115,
+  "primary_benign_used_for_reference": true,
+  "primary_record_scope": "Session CSVs only. The 15 S2 sessions have one WR-on observation per session.",
+  "primary_normal_timing": {
+    "pairs": 50,
+    "off_total_cycles": 327778,
+    "on_total_cycles": 441777,
+    "mean_delta_cycles": 2279.98,
+    "median_delta_cycles": 2166.0,
+    "median_delta_pct": 33.7016,
+    "aggregate_delta_pct": 34.7793
+  },
+  "heldout": {
+    "sessions": 100,
+    "paired_observations": 200,
+    "programs": 10,
+    "distinct_input_tuples": 10,
+    "shared_reference_tuples": 0,
+    "distinct_program_digest_count_tuples": 10,
+    "normal_timing": {
+      "pairs": 100,
+      "off_total_cycles": 655564,
+      "on_total_cycles": 883551,
+      "mean_delta_cycles": 2279.87,
+      "median_delta_cycles": 2166.0,
+      "median_delta_pct": 33.7016,
+      "aggregate_delta_pct": 34.7772
+    },
+    "legacy_cada_write_count_only": {
+      "tp": 0,
+      "fn": 0,
+      "tn": 100,
+      "fp": 0,
+      "benign_total": 100,
+      "malicious_total": 0,
+      "tpr": null,
+      "fpr": 0.0,
+      "tpr_wilson_95": null,
+      "fpr_wilson_95": [
+        0,
+        0.037
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0
+    },
+    "enhanced_cada_with_write_range": {
+      "tp": 0,
+      "fn": 0,
+      "tn": 100,
+      "fp": 0,
+      "benign_total": 100,
+      "malicious_total": 0,
+      "tpr": null,
+      "fpr": 0.0,
+      "tpr_wilson_95": null,
+      "fpr_wilson_95": [
+        0,
+        0.037
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "accuracy": 1.0
+    },
+    "per_program": {
+      "TOCTOU_inplace_auth": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_mmio": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_dose_limit": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_key_slot": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_state_fsm": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_cal_coeff": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_uart_cfg": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_ring_hdr": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_alarm_mask": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      },
+      "TOCTOU_inplace_acl_table": {
+        "legacy_cada_write_count_only": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        },
+        "enhanced_cada_with_write_range": {
+          "tp": 0,
+          "fn": 0,
+          "tn": 10,
+          "fp": 0,
+          "benign_total": 10,
+          "malicious_total": 0,
+          "tpr": null,
+          "fpr": 0.0,
+          "tpr_wilson_95": null,
+          "fpr_wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "paired_inplace": {
+    "legacy_cada_write_count_only": {
+      "tp": 0,
+      "fn": 50,
+      "tn": 50,
+      "fp": 0,
+      "benign_total": 50,
+      "malicious_total": 50,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0,
+        0.0713
+      ],
+      "fpr_wilson_95": [
+        0,
+        0.0713
+      ],
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+    },
+    "enhanced_cada_with_write_range": {
+      "tp": 50,
+      "fn": 0,
+      "tn": 50,
+      "fp": 0,
+      "benign_total": 50,
+      "malicious_total": 50,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.9287,
+        1
+      ],
+      "fpr_wilson_95": [
+        0,
+        0.0713
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "s2_wr_on_only": {
+    "legacy_cada_write_count_only": {
+      "tp": 5,
+      "fn": 0,
+      "tn": 10,
+      "fp": 0,
+      "benign_total": 10,
+      "malicious_total": 5,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.5655,
+        1
+      ],
+      "fpr_wilson_95": [
+        0.0,
+        0.2775
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "enhanced_cada_with_write_range": {
+      "tp": 5,
+      "fn": 0,
+      "tn": 10,
+      "fp": 0,
+      "benign_total": 10,
+      "malicious_total": 5,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "tpr_wilson_95": [
+        0.5655,
+        1
+      ],
+      "fpr_wilson_95": [
+        0.0,
+        0.2775
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "legacy_cada_write_count_only": {
+    "tp": 5,
+    "fn": 50,
+    "tn": 60,
+    "fp": 0,
+    "benign_total": 60,
+    "malicious_total": 55,
+    "tpr": 0.090909,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.0395,
+      0.1958
+    ],
+    "fpr_wilson_95": [
+      0,
+      0.0602
+    ],
+    "precision": 1.0,
+    "recall": 0.090909,
+    "f1": 0.166667,
+    "accuracy": 0.565217
+  },
+  "enhanced_cada_with_write_range": {
+    "tp": 55,
+    "fn": 0,
+    "tn": 60,
+    "fp": 0,
+    "benign_total": 60,
+    "malicious_total": 55,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "tpr_wilson_95": [
+      0.9347,
+      1.0
+    ],
+    "fpr_wilson_95": [
+      0,
+      0.0602
+    ],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  }
+}

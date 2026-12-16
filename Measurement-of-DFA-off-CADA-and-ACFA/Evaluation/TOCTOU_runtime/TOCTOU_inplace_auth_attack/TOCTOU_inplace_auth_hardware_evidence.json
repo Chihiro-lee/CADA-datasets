@@ -1,0 +1,102 @@
+{
+  "site_range_entries": 9,
+  "global_range_entries": 13,
+  "write_range_disabled": {
+    "benign_runs": [
+      {
+        "name": "benign_00",
+        "sp": "0x43fc",
+        "r4": "0x0",
+        "status": "returned",
+        "r12": 0,
+        "end_pc": "0x4552",
+        "address_xor": "0xa65af17e",
+        "r8": 14,
+        "r6": "0x4552",
+        "r5": "0x4",
+        "clock_start": 0,
+        "dfi_max": "0x23fe0",
+        "cycles": 4864,
+        "clock_event": "CPU Cycles",
+        "symbols": {
+          "auth_flag": 0
+        }
+      }
+    ],
+    "attack_run": {
+      "name": "attack_00",
+      "sp": "0x43fc",
+      "r4": "0x0",
+      "status": "returned",
+      "r12": 1,
+      "end_pc": "0x4552",
+      "address_xor": "0xa65af17e",
+      "r8": 14,
+      "r6": "0x4552",
+      "r5": "0x4",
+      "clock_start": 0,
+      "dfi_max": "0x23fe0",
+      "cycles": 4864,
+      "clock_event": "CPU Cycles",
+      "symbols": {
+        "auth_flag": 1
+      }
+    }
+  },
+  "write_range_enabled": {
+    "benign_runs": [
+      {
+        "name": "benign_00",
+        "sp": "0x43fc",
+        "r4": "0x0",
+        "status": "returned",
+        "r12": 0,
+        "end_pc": "0x4552",
+        "address_xor": "0xa65af17e",
+        "r8": 14,
+        "r6": "0x4552",
+        "r5": "0x4",
+        "clock_start": 0,
+        "dfi_max": "0x23fe0",
+        "cycles": 6203,
+        "clock_event": "CPU Cycles",
+        "symbols": {
+          "auth_flag": 0
+        }
+      }
+    ],
+    "attack_run": {
+      "name": "attack_00",
+      "sp": "0x43e0",
+      "r4": "0x443a",
+      "status": "blocked_bsl",
+      "r12": 11272,
+      "end_pc": "0xe54a",
+      "address_xor": "0x7f29b627",
+      "r8": 12,
+      "r6": "0x2c08",
+      "r5": "0x4",
+      "clock_start": 0,
+      "dfi_max": "0x23fe2",
+      "cycles": 5447,
+      "clock_event": "CPU Cycles",
+      "symbols": {
+        "auth_flag": 0
+      }
+    }
+  },
+  "overhead_ablation": {
+    "benign_cycles_without_write_range": 4864,
+    "benign_cycles_with_write_range": 6203,
+    "delta_cycles": 1339,
+    "delta_pct": 27.53,
+    "r8_writes": 14,
+    "extra_cycles_per_write": 95.64
+  },
+  "hardware_assertions": {
+    "disabled_benign_returned": true,
+    "disabled_attack_escaped_same_r8": true,
+    "enabled_benign_returned": true,
+    "enabled_attack_blocked_at_bsl": true
+  }
+}
